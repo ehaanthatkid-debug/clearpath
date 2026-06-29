@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-ink-900 text-zinc-200 font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.32);
+    color: #fff;
+  }
+
+  /* Refined scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+    background-clip: content-box;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply bg-transparent;
+  }
+
+  /* Hide number input spinners */
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-line bg-ink-800;
+  }
+
+  .field-label {
+    @apply block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-1.5;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-ink-700 px-3 py-2 text-sm text-zinc-100
+           placeholder:text-zinc-600 transition
+           focus:outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/20;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium
+           transition focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent/90 shadow-[0_1px_0_0_rgba(255,255,255,0.18)_inset];
+  }
+  .btn-ghost {
+    @apply btn border border-line text-zinc-300 hover:bg-ink-600 hover:text-white;
+  }
+  .btn-subtle {
+    @apply btn text-zinc-400 hover:bg-ink-600 hover:text-white;
+  }
+
+  /* Hairline gradient used at the top of the app */
+  .topline {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(99, 102, 241, 0.5),
+      rgba(129, 140, 248, 0.2),
+      transparent
+    );
+  }
+}
+
+/* Print: produce a clean, light executive document for the Weekly Report. */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+  body {
+    background: #fff !important;
+    color: #18181b !important;
+  }
+  .topline,
+  aside,
+  header.md\:hidden,
+  .print\:hidden {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  main.md\:pl-60 {
+    padding-left: 0 !important;
+  }
+  .panel {
+    border-color: #e4e4e7 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  .panel * {
+    color: #27272a !important;
+  }
+  h1,
+  h2 {
+    color: #09090b !important;
+  }
+}

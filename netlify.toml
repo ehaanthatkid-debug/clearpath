@@ -1,0 +1,15 @@
+# Netlify build configuration for ClearPath
+# If deploying via the dashboard from this repo, set "Base directory" to `clearpath`.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback — harmless with HashRouter, and safe if anyone deep-links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
